@@ -1,0 +1,6 @@
+@PlanneFy.Backend_HostAddress = http://localhost:5201
+
+GET {{PlanneFy.Backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
