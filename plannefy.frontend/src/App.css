@@ -1,0 +1,447 @@
+/* Общие стили */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #e8e0d4;
+  font-family: 'Segoe UI', 'Courier New', monospace;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Страница в стиле ежедневника - фиксированная высота */
+.notebook-page {
+  height: 100vh;
+  max-width: 1600px;
+  margin: 0 auto;
+  background: #fffef7;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 20px 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Имитация дырочек от скрепки */
+.notebook-page::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 30px;
+  bottom: 30px;
+  width: 6px;
+  background: radial-gradient(circle at center, #d4c2ae 3px, transparent 3px);
+  background-size: 12px 24px;
+  background-repeat: repeat-y;
+}
+
+/* Заголовок - фиксированная высота */
+.app-title {
+  text-align: center;
+  font-size: 28px;
+  color: #5c4b3a;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0ede5;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 2px;
+  flex-shrink: 0;
+}
+
+/* ========== Еженедельник ========== */
+.weekly-planner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Навигация - фиксированная высота */
+.week-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background: #faf8f2;
+  border-radius: 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.nav-button {
+  padding: 8px 20px;
+  background: #fff;
+  border: 1px solid #e8e6e1;
+  border-radius: 30px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5c4b3a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-button:hover {
+  background: #f0ede5;
+  border-color: #c9b6a0;
+  transform: scale(1.02);
+}
+
+.week-range {
+  font-size: 16px;
+  font-weight: 500;
+  color: #8b9a6e;
+  font-family: 'Courier New', monospace;
+}
+
+/* Сетка - 5 колонок для будней + отдельно выходные */
+.week-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* Верхний ряд: 5 будних дней */
+.weekdays-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Нижний ряд: 2 выходных + свободное место */
+.weekend-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+/* Блок дня */
+.day-block {
+  background: #fffef7;
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0ede5;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+}
+
+.day-block:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Заголовок дня - фиксированная высота */
+.day-header {
+  text-align: center;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid #f0ede5;
+  flex-shrink: 0;
+}
+
+.day-name {
+  font-size: 16px;
+  font-weight: bold;
+  color: #8b9a6e;
+  letter-spacing: 1px;
+  display: block;
+}
+
+.day-date {
+  font-size: 12px;
+  color: #bfae9a;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Поле ввода задачи */
+.day-input {
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.input-wrapper input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #e8e6e1;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: white;
+  outline: none;
+}
+
+.input-wrapper input:focus {
+  border-color: #8b9a6e;
+}
+
+.input-wrapper button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.input-wrapper button:first-of-type {
+  background: #8b9a6e;
+  color: white;
+}
+
+.input-wrapper button:first-of-type:hover {
+  background: #6f7e58;
+}
+
+.input-wrapper button:last-of-type {
+  background: #f0ede5;
+  color: #bfae9a;
+}
+
+.input-wrapper button:last-of-type:hover {
+  background: #e8e0d4;
+  color: #e67e22;
+}
+
+.add-task-button {
+  width: 100%;
+  padding: 6px;
+  background: #faf8f2;
+  border: 1px dashed #d4c2ae;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #bfae9a;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-task-button:hover {
+  background: #f5efe5;
+  border-color: #8b9a6e;
+  color: #8b9a6e;
+}
+
+/* Список задач в дне - скроллится внутри блока */
+.day-tasks {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 4px;
+  min-height: 0;
+}
+
+/* Стили для одной задачи */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid #f5f2ea;
+  transition: background 0.2s;
+}
+
+.task-item:hover {
+  background: #fef9ef;
+  border-radius: 6px;
+}
+
+.task-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #8b9a6e;
+  flex-shrink: 0;
+}
+
+.task-text {
+  flex: 1;
+  font-size: 12px;
+  color: #3a2c24;
+  font-family: 'Courier New', monospace;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  color: #bfae9a;
+}
+
+.delete-button {
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #d4c2ae;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.delete-button:hover {
+  background: #ffebdd;
+  color: #e67e22;
+}
+
+/* Пустое состояние дня */
+.empty-day {
+  text-align: center;
+  padding: 15px 5px;
+  color: #d4c2ae;
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* Свободное место справа */
+.features-placeholder {
+  background: #faf8f2;
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  border: 1px dashed #e8e6e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-content {
+  color: #bfae9a;
+}
+
+.placeholder-content span {
+  font-size: 32px;
+  opacity: 0.5;
+}
+
+.placeholder-content p {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.placeholder-small {
+  font-size: 9px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* Загрузка */
+.loading {
+  text-align: center;
+  padding: 40px;
+  font-size: 18px;
+  color: #8b9a6e;
+  font-family: 'Courier New', monospace;
+}
+
+/* Адаптивность для маленьких экранов */
+@media (max-width: 1000px) {
+  .notebook-page {
+    padding: 15px 20px;
+  }
+  
+  .app-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  
+  .week-navigation {
+    margin-bottom: 15px;
+    padding: 8px 15px;
+  }
+  
+  .nav-button {
+    padding: 6px 15px;
+    font-size: 12px;
+  }
+  
+  .week-range {
+    font-size: 13px;
+  }
+  
+  .weekdays-row {
+    gap: 10px;
+  }
+  
+  .weekend-row {
+    gap: 10px;
+  }
+  
+  .day-block {
+    padding: 8px;
+  }
+  
+  .day-name {
+    font-size: 13px;
+  }
+  
+  .day-date {
+    font-size: 10px;
+  }
+  
+  .task-text {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 700px) {
+  .weekdays-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .weekend-row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  
+  .features-placeholder {
+    display: none;
+  }
+  
+  .day-name {
+    font-size: 12px;
+  }
+}
+
+/* Скроллбар для списка задач */
+.day-tasks::-webkit-scrollbar {
+  width: 4px;
+}
+
+.day-tasks::-webkit-scrollbar-track {
+  background: #f0ede5;
+  border-radius: 4px;
+}
+
+.day-tasks::-webkit-scrollbar-thumb {
+  background: #d4c2ae;
+  border-radius: 4px;
+}
+
+.day-tasks::-webkit-scrollbar-thumb:hover {
+  background: #bfae9a;
+}
